@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title> 2-4 Assignment</title>
+
+        <style>
+        </style>
+
+        <script>
+            function complete(){
+				let bed=document.getElementById("bedrooms").value;
+				let bath=document.getElementById("bathrooms").value;
+				let cars =document.getElementById("cars").value;
+                const BASE = 50000
+				let price = BASE + (bed * 17000) + (bath * 12500) + (cars * 6000);
+				document.getElementById("output").innerHTML = "The price of your desired home is: $" + price + ". <br> The base cost of the house is: $" + BASE + ". The bedroom cost is: $" +bed+ ". <br> The bathroom cost is: $" + bath + "The garage cost is: $" +cars;
+			}
+
+        </script>
+    </head>
+
+    <body>
+		<h1>River Falls Construction Company </h1>
+		<p> Enter desired number of bedrooms: <input type="number" id ="bedrooms"> </p>
+		<p> Enter desired number of bathrooms: <input type="number" id="bathrooms"> </p>
+		<p> Enter number of cars the garage holds: <input type="number" id="cars"></p>
+
+		<button onclick="complete()"> Complete</button>
+		
+        <p id="output"></p>
+
+
+    </body>
+</html>
