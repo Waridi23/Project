@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>2-4 Assignment</title>
+
+        <script>
+            function complete() {
+                let homework = parseFloat(document.getElementById("homework").value);
+                let projects = parseFloat(document.getElementById("projects").value);
+                let quizzes = parseFloat(document.getElementById("quizzes").value);
+                let exams = parseFloat(document.getElementById("exams").value);
+                let finalExam = parseFloat(document.getElementById("finalExam").value);
+
+                // Check if any score is below 0, above 100, or left blank
+                if (
+                    isNaN(homework) || homework < 0 || homework > 100 ||
+                    isNaN(projects) || projects < 0 || projects > 100 ||
+                    isNaN(quizzes) || quizzes < 0 || quizzes > 100 ||
+                    isNaN(exams) || exams < 0 || exams > 100 ||
+                    isNaN(finalExam) || finalExam < 0 || finalExam > 100
+                    )
+                    {
+
+                    document.getElementById("output").innerHTML = "Please enter valid numbers between 0 and 100 for all categories.";
+                    return; // Stops the function from calculating
+                }
+
+                let weightedAverage = (homework * 0.10) + (projects * 0.2) + (quizzes * 0.1) + (exams * 0.40) + (finalExam * 0.2);
+
+                document.getElementById("output").innerHTML = "Your weighted average is: " + weightedAverage.toFixed(2) + "%";
+            }
+        </script>
+
+        <style>
+            body {
+                background-color: #080808;
+                margin: 0 auto;
+                padding: 15px 15px;
+            }
+            h1 {
+                color: #fff;
+                text-align: center;
+            }
+            table {
+                margin: 0 auto;
+                position: relative;
+                width: 600px;
+                padding: 1em;
+                background-color: #fff;
+                display: flex;
+                align-items: center;
+                flex-direction: column;
+                gap: 10px;
+                justify-content: space-between;
+                border-radius: 10px;
+            }
+            input {
+                width: 100px;
+                padding: 5px;
+                border-radius: 7px;
+                border: 1px solid #ccc;
+                font-family: Arial, sans-serif;
+            }
+            input:focus {
+                outline: none;
+                border-color: #19515b;
+                box-shadow: 0 0 4px #5ba0b2;
+            }
+            button {
+                padding: 10px;
+                font-weight: 700;
+                border: 2px solid #19515b;
+                border-radius: 7px;
+            }
+            button:hover {
+                background-color: #19515b;
+                color: #fff;
+                cursor: pointer;
+            }
+            #output {
+                color: #000;
+                padding:10px;
+
+                width: 100%;
+                text-align: center;
+            }
+            .centered{
+                text-align:center;
+            }
+        </style>
+    </head>
+
+    <body>
+        <h1>Weighted Average Calculator</h1>
+        <table class="table">
+            <tr>
+                <td>Homework:</td>
+                <td><input type="number" id="homework" min="0" max="100"></td>
+            </tr>
+            <tr>
+                <td>Projects:</td>
+                <td><input type="number" id="projects" min="0" max="100"></td>
+            </tr>
+            <tr>
+                <td>Quizzes:</td>
+                <td><input type="number" id="quizzes" min="0" max="100"></td>
+            </tr>
+            <tr>
+                <td>Exams:</td>
+                <td><input type="number" id="exams" min="0" max="100"></td>
+            </tr>
+            <tr>
+                <td>Final Exam:</td>
+                <td><input type="number" id="finalExam" min="0" max="100"></td>
+            </tr>
+            <tr class="centered">
+                <td><button type="button" id="button" onclick="complete()">Calculate Grade</button></td>
+            </tr>
+            <tr>
+                <td><div id="output"></div></td>
+            </tr>
+        </table>
+    </body>
+</html>
