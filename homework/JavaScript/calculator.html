@@ -7,13 +7,20 @@
     <meta name="author" content="Samantha Stringer" />
     <meta name="keywords" content="calculator" />
     <meta name="description" content="This is a calculator" />
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
 
     <title>Calculator</title>
 
     <style>
       body {
         background-color: #e7e5e4;
-        margin: 0 auto;
+        margin: 0;
+		display:flex;
+		justify-content: center;
+		align-items:center;
+		height:100vh;
         padding: 25px 50px;
         font-size: 100%;
       }
@@ -23,49 +30,95 @@
         margin: 0 auto;
         background-color: #0c0a09;
         width: 100%;
-        height: 100vh;
+		height: 100vh;
         max-width: 800px;
+		box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
         border-radius: 15px;
-        font-size: 0.5em;
       }
-      .calcDisplay {
-        height: 30%;
+      #calcDisplay {
+        height: 20%;
         background-color: #a6a09b;
-        font-size: 2em;
+        padding: 8px 8px;
+        overflow: auto;
+        font-family: "Share Tech Mono", monospace;
+        font-weight: 400;
+        font-size: 48px;
+        font-style: normal;
+        margin-top: 20px;
+        border-radius: 15px;
+        box-sizing:border-box;
       }
       .calcKeys {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
-        padding: 10px;
+        gap: 4px;
+        padding: 15px 15px;
       }
+	  button{
+      padding:20px;
+      border-radius: 15px;
+      gap:18px;
+      font-size:1.5em;
+      cursor:pointer;
+      border:none;
+      background-color: #444;
+      
+	  }
+	  button:hover{
+      background-color: #555;
+	  }
+	  .keyOperator{
+      background-color: #FF9500;
+	  }
+	  
+	  .keyOperator:hover{
+      background-color: #E08600;
+	  }
+	  .clear{
+	  background-color: #D9534F;
+	  grid-template-columns: span 2;
+	  }
+	  .equal{
+	  background-color: #28A745;
+	  grid-template-columns: span 2;
+    }
+	
+	  
+	  
     </style>
   </head>
 
   <body>
     <div class="calculator">
-      <div class="calcDisplay">0</div>
+      <input type = "text" id="calcDisplay" readonly>
 
       <div class="calcKeys">
-        <button class="keyOperator" data-action="add">+</button>
-        <button class="keyOperator" data-action="subtract">-</button>
-        <button class="keyOperator" data-action="multiply">&times;</button>
-        <button class="keyOperator" data-action="divide">&divide;</button>
-
-        <button>7</button>
-        <button>8</button>
-        <button>9</button>
-        <button>4</button>
-        <button>5</button>
-        <button>6</button>
-        <button>1</button>
-        <button>2</button>
-        <button>3</button>
-        <button>0</button>
-
-        <button data-action="decimal">&#247;</button>
-        <button data-action="clear">AC</button>
-        <button class="keyEqual" data-action="calculate">=</button>
+		
+		<!--FIRST ROW-->
+        <button onclick = "appendvalue ('7')"> 7 </button>
+        <button onclick = "appendvalue ('8')"> 8 </button>
+        <button onclick = "appendvalue ('9')"> 9 </button>
+		<button class ="keyOperator" onclick= "appendvalue ('divide')"data-action="divide"> &#183; </button>
+		<!--SECOND ROW-->
+        <button onclick = "appendvalue ('4')"> 4 </button>
+        <button onclick = "appendvalue ('5')"> 5 </button>
+        <button onclick = "appendvalue ('6')"> 6 </button>
+		<button class ="keyOperator" onclick= "appendvalue ('multiply')"data-action="multiply"> &times; </button>
+		<!--THIRD ROW-->
+        <button onclick = "appendvalue ('1')"> 1 </button>
+        <button onclick = "appendvalue ('2')"> 2 </button>
+        <button onclick = "appendvalue ('3')"> 3 </button>
+		<button class ="keyOperator" onclick= "appendvalue ('subtract')"data-action="subtract"> - </button>
+		<!--FOURTH ROW -->
+        <button onclick = "appendvalue ('0')"> 0 </button>
+        <button	onclick = "decimal">&#247;</button>
+        <button onclick = "deleteLast()"> ⌫ </button>
+        <button class="keyOperator" onclick= "appendvalue ('add')" data-action="add">+</button>
+		
+        <button class="clear" data-action="clear" onclick = "clearDisplay()">C</button>
+        <button class="equal" data-action="calculate" onclick= "calculate()">=</button>
       </div>
+	  
     </div>
 
     <script>
